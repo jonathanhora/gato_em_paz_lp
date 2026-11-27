@@ -331,7 +331,7 @@ p{text-wrap:pretty}
 .barra .miolo{display:flex;justify-content:space-between;align-items:center;gap:var(--e5);padding-top:var(--e3);padding-bottom:var(--e3)}
 .barra .marca{font-size:var(--t-abertura)}
 .barra .botao{min-height:48px;padding:var(--e2) var(--e5)}
-.barra-preco{color:var(--apoio)}
+.barra-preco{color:var(--apoio);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.barra{transition:none}}
 
 /* ========== TRANSITIONS.DEV · Texts reveal (18) — texto da abertura ========== */
@@ -433,6 +433,9 @@ p{text-wrap:pretty}
   .preco{margin-top:var(--e8);padding:var(--e6)}
   .barra{top:auto;bottom:0;border-bottom:0;border-top:2px solid var(--tinta);transform:translateY(110%)}
   .barra .marca{display:none}
+  .barra .miolo{gap:var(--e3)}
+  .barra-preco{font-size:clamp(14px,4.2vw,17px)}
+  .barra .botao{white-space:nowrap;padding:var(--e2) var(--e4);font-size:clamp(15px,4.4vw,18px)}
   .barra .miolo{padding-top:var(--e3);padding-bottom:var(--e3)}
   .rodape{padding-bottom:120px}
 }
