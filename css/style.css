@@ -1,0 +1,444 @@
+/* ========== DIREÇÃO APROVADA ========== */
+:root{
+  /* cor */
+  --fundo:#FFE6C8; --rosa:#FED5DA; --rosa-forte:#FDA1B7; --salvia:#DCE3C3; --azul:#CFE2F3; --vermelho:#F6BDB5; --folha:#829255;
+  --destaque:#FD8D01;
+  --tinta:#1A1714; --apoio:#4E4339; --fio:rgba(26,23,20,.18);
+  /* tipo */
+  --fonte-titulo:"Chubbo",Georgia,"Times New Roman",serif;
+  --fonte-texto:"Satoshi",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --t-gigante:clamp(44px,6.6vw,96px);
+  --t-titulo:clamp(38px,4.6vw,68px);
+  --t-sub:26px;
+  --t-abertura:21px;
+  --t-corpo:18px;
+  --t-rotulo:13px;
+  /* espaço */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px; --e8:64px; --e9:96px;
+  --secao:clamp(96px,11vw,160px);
+  --margem:clamp(20px,5vw,64px);
+  --largura:1200px;
+  --raio:0px;
+  --curva:cubic-bezier(.22,1,.36,1);
+  /* camadas */
+  --z-barra:40;
+}
+
+/* ========== BASE ========== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--fonte-texto);font-size:var(--t-corpo);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--rosa-forte);color:var(--tinta)}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.miolo{max-width:calc(var(--largura) + 2 * var(--margem));margin:0 auto;padding:0 var(--margem)}
+.secao{padding:var(--secao) 0}
+.titulo{font-size:var(--t-titulo);line-height:1}
+.abertura{font-size:var(--t-abertura);line-height:1.5;color:var(--apoio);max-width:38em}
+.apoio{color:var(--apoio)}
+.rotulo{font-size:var(--t-rotulo);letter-spacing:.12em;text-transform:uppercase;color:var(--apoio)}
+.pular{position:absolute;left:var(--e4);top:var(--e4);z-index:60;padding:var(--e3) var(--e4);background:var(--tinta);color:var(--fundo);font-weight:700;text-decoration:none;transform:translateY(-200%)}
+.pular:focus{transform:none}
+.nota{font-style:italic;font-size:var(--t-corpo);line-height:1.3;color:var(--tinta)}
+
+/* ========== BOTÃO DESENHADO ========== */
+.botao{display:inline-flex;align-items:center;gap:var(--e3);min-height:56px;padding:var(--e3) var(--e6);background:var(--destaque);color:var(--tinta);font-family:var(--fonte-texto);font-weight:700;font-size:var(--t-corpo);text-decoration:none;white-space:nowrap;border:2.5px solid var(--tinta);border-radius:28px 10px 26px 12px / 12px 26px 10px 28px;box-shadow:4px 5px 0 var(--tinta);transition:transform .16s var(--curva),box-shadow .16s var(--curva);cursor:pointer}
+.botao svg{width:28px;height:auto;flex:none;transition:transform .2s var(--curva)}
+@media (hover:hover){
+  .botao:hover{transform:translate(2px,2px);box-shadow:2px 3px 0 var(--tinta)}
+  .botao:hover svg{transform:translateX(3px)}
+}
+.botao:active{transform:translate(4px,5px);box-shadow:0 0 0 var(--tinta)}
+.botao:focus-visible{outline:3px solid var(--tinta);outline-offset:6px}
+.botao-linha{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e4) var(--e5)}
+.garantias{font-size:var(--t-rotulo);letter-spacing:.12em;text-transform:uppercase;color:var(--apoio);text-wrap:balance}
+
+/* ========== MOLDURA DE IMAGEM ========== */
+.reserva{position:relative;display:flex;align-items:flex-end;padding:var(--e4);overflow:hidden}
+.reserva.com-arte{align-items:center;justify-content:center;padding:var(--e5)}
+.reserva.com-arte img{width:100%;height:100%;object-fit:contain}
+
+/* ========== ARCO DE JANELA (assinatura) ========== */
+.arco{border-radius:999px 999px 0 0;overflow:hidden}
+
+/* ========== CABEÇALHO ========== */
+.topo{padding:var(--e5) 0}
+.marca{display:inline-flex;align-items:center;gap:var(--e2);font-family:var(--fonte-titulo);font-weight:700;font-size:var(--t-sub);letter-spacing:-.02em;text-decoration:none}
+.marca svg{width:40px;height:40px;flex:none}
+
+/* ========== 01 ABERTURA ========== */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--e7) var(--e8);align-items:center;padding-top:var(--e6);padding-bottom:var(--secao)}
+.hero h1{font-size:clamp(44px,5.4vw,80px);line-height:.95;letter-spacing:-.03em;margin-left:-.04em;margin-bottom:var(--e6)}
+.hero .abertura{margin-top:0}
+.hero-texto{align-self:center}
+.hero-arte{align-self:center}
+.hero .botao-linha{margin-top:var(--e7)}
+.hero-arte{position:relative}
+.hero-arte .reserva{aspect-ratio:4/5;background:var(--rosa)}
+/* gato da abertura: rabo articulado em 3 partes, cada uma gira a partir da emenda com a anterior */
+.gato-mov{position:relative;height:100%;max-width:100%;aspect-ratio:4/5}
+.gato-mov img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gato-mov .rabo{position:absolute;inset:0;animation:rabo 1.5s ease-in-out infinite alternate}
+.rabo.r1{--a:5deg;transform-origin:34.77% 75%;animation-duration:.75s;animation-delay:-.34s}
+.rabo.r2{--a:6deg;transform-origin:36.23% 80.47%;animation-duration:.75s;animation-delay:-.17s}
+.rabo.r3{--a:7deg;transform-origin:40.23% 85.55%;animation-duration:.75s;animation-delay:0s}
+.rabo.r1>img{-webkit-mask-image:linear-gradient(#000 81.6%,transparent 81.6%);mask-image:linear-gradient(#000 81.6%,transparent 81.6%)}
+.rabo.r2>img{-webkit-mask-image:linear-gradient(transparent 79.8%,#000 81.1%,#000 86.6%,transparent 86.6%);mask-image:linear-gradient(transparent 79.8%,#000 81.1%,#000 86.6%,transparent 86.6%)}
+.rabo.r3>img{-webkit-mask-image:linear-gradient(transparent 84.9%,#000 86.2%);mask-image:linear-gradient(transparent 84.9%,#000 86.2%)}
+@keyframes rabo{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
+@media (prefers-reduced-motion:reduce){.gato-mov .rabo{animation:none}}
+.gato-mov.quadrado{aspect-ratio:1/1}
+.gato-mov.retrato{aspect-ratio:3/4}
+/* gato dormindo: letras Z sobem da cabeça, uma depois da outra */
+.gato-mov.sono{container-type:size}
+.gato-mov.sono .zz{inset:auto;left:52%;top:30%;width:9cqw;height:auto;opacity:0;animation:zz 3.6s ease-in-out infinite}
+.gato-mov.sono .zz.z2{animation-delay:-1.2s}
+.gato-mov.sono .zz.z3{animation-delay:-2.4s}
+@keyframes zz{
+  0%{opacity:0;transform:translate(0,0) scale(.45) rotate(-8deg)}
+  15%{opacity:1}
+  40%{transform:translate(7cqw,-8cqw) scale(.8) rotate(6deg)}
+  70%{opacity:1;transform:translate(9cqw,-15cqw) scale(1.05) rotate(-6deg)}
+  100%{opacity:0;transform:translate(15cqw,-22cqw) scale(1.25) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.gato-mov.sono .zz{animation:none;opacity:1}.gato-mov.sono .zz.z1{transform:translate(2cqw,-2cqw) scale(.6)}.gato-mov.sono .zz.z2{transform:translate(7cqw,-8cqw) scale(.85)}.gato-mov.sono .zz.z3{transform:translate(13cqw,-15cqw) scale(1.05)}}
+/* gato miando: as ondas do miado saem da boca e se espalham em direção à porta */
+.gato-mov .som{animation:miado 2.4s cubic-bezier(.2,.7,.3,1) infinite both}
+.som.s1{--dx:-7.85%;--dy:9.95%;transform-origin:61.1% 45.5%;animation-delay:.12s}
+.som.s2{--dx:-9.22%;--dy:5.3%;transform-origin:62.4% 50.2%;animation-delay:0s}
+.som.s3{--dx:-8.96%;--dy:.55%;transform-origin:62.2% 54.9%;animation-delay:.24s}
+@keyframes miado{
+  0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}
+  12%{opacity:1}
+  50%{opacity:1;transform:translate(0,0) scale(1)}
+  75%,100%{opacity:0;transform:translate(calc(var(--dx) * -.4),calc(var(--dy) * -.4)) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.gato-mov .som{animation:none}}
+/* dois gatos: começam com o pelo liso e, de repente, se arrepiam com um tremidinho */
+.gato-mov.briga{transform-origin:50% 75%;animation:briga-tremor 5s linear infinite}
+.gato-mov .arrepio{opacity:0;animation:briga-pelo 5s linear infinite}
+@keyframes briga-pelo{0%,40%{opacity:0}43%{opacity:1}86%{opacity:1}96%,100%{opacity:0}}
+@keyframes briga-tremor{
+  0%,40%{transform:none}
+  42%{transform:scale(1.035)}
+  44%{transform:scale(1.01) translateX(-.4%)}
+  46%{transform:scale(1.01) translateX(.4%)}
+  48%{transform:scale(1.005) translateX(-.3%)}
+  50%{transform:translateX(.2%)}
+  52%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.gato-mov.briga,.gato-mov .arrepio{animation:none}.gato-mov .arrepio{opacity:1}}
+/* gato da cortina: rabo em 2 partes balançando */
+.rabo.c1{--a:5deg;transform-origin:45.63% 62.11%;animation-duration:1.4s;animation-delay:-.45s}
+.rabo.c2{--a:9deg;transform-origin:41.67% 68.75%;animation-duration:1.4s;animation-delay:0s}
+.rabo.c1>img{-webkit-mask-image:linear-gradient(#000 69.6%,transparent 69.6%);mask-image:linear-gradient(#000 69.6%,transparent 69.6%)}
+.rabo.c2>img{-webkit-mask-image:linear-gradient(transparent 67.8%,#000 69%);mask-image:linear-gradient(transparent 67.8%,#000 69%)}
+/* gato da caixa de areia: pisca os dois olhos devagar, com cara de tédio */
+.gato-mov .pisca{opacity:0;animation:5s linear infinite}
+.gato-mov .pisca.meio{animation-name:pisca-meio}
+.gato-mov .pisca.fechado{animation-name:pisca-fechado}
+@keyframes pisca-meio{0%,85.9%{opacity:0}86%,87.9%{opacity:1}88%,91.9%{opacity:0}92%,93.9%{opacity:1}94%,100%{opacity:0}}
+@keyframes pisca-fechado{0%,87.9%{opacity:0}88%,91.9%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.gato-mov .pisca{animation:none}}
+
+/* ========== 02 IDENTIFICAÇÃO ========== */
+/* tira de quadrinhos: quadros de tinta, larguras diferentes, legenda no canto de cada quadro */
+.cenas{display:grid;grid-template-columns:1.2fr .8fr 1fr 1.2fr;gap:var(--e5);margin-top:var(--e7);align-items:start}
+.cena .reserva{height:clamp(300px,42vh,400px);border:3px solid var(--tinta);border-radius:6px 12px 5px 10px / 10px 5px 12px 6px;box-shadow:6px 7px 0 var(--tinta);padding:var(--e7) var(--e4) var(--e4);transition:transform .35s var(--curva),box-shadow .35s var(--curva)}
+.cena{min-width:0}
+.cena .reserva .gato-mov{height:100%;width:auto;max-width:100%;max-height:100%}
+.cena:hover .reserva{transform:translate(-3px,-4px);box-shadow:9px 11px 0 var(--tinta)}
+.cena-legenda{position:absolute;z-index:2;left:var(--e3);top:var(--e3);max-width:calc(100% - var(--e6));margin:0;padding:var(--e1) var(--e3);background:var(--fundo);border:2px solid var(--tinta);border-radius:3px 7px 4px 6px;font-size:19px;line-height:1.2;transform:rotate(-1.5deg)}
+.cena:nth-child(even) .cena-legenda{transform:rotate(1.2deg)}
+.cena p{margin-top:var(--e5);max-width:24ch}
+@media (prefers-reduced-motion:reduce){.cena .reserva{transition:none}}
+.cena:nth-child(1) .reserva{background:var(--salvia)}
+.cena:nth-child(3) .reserva{background:var(--azul)}
+.cena:nth-child(even) .reserva{background:var(--rosa)}
+.cena p{color:var(--apoio)}
+
+/* ========== 03 VIRADA (texto que acende) ========== */
+.virada{background:var(--rosa);padding:var(--secao) 0}
+.virada .grande{font-family:var(--fonte-titulo);font-weight:700;font-size:var(--t-gigante);line-height:.95;letter-spacing:-.03em;max-width:12ch}
+.virada .abertura{margin-top:var(--e7);color:var(--tinta)}
+.virada .miolo{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--e8);align-items:center;width:100%}
+.virada .reserva{aspect-ratio:4/5;background:var(--fundo)}
+
+/* ========== 04 MÉTODO (três passos lado a lado) ========== */
+.ep-lista{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e6);margin-top:var(--e8)}
+.ep-passo .reserva{aspect-ratio:5/4;margin-bottom:var(--e5);border:3px solid var(--tinta);border-radius:6px 12px 5px 10px / 10px 5px 12px 6px;box-shadow:6px 7px 0 var(--tinta);padding:var(--e8) var(--e4) var(--e3);transition:transform .35s var(--curva),box-shadow .35s var(--curva)}
+@media (max-width:1279px),(max-height:860px){.ep-passo .reserva{aspect-ratio:3/2}}
+.ep-passo:hover .reserva{transform:translate(-3px,-4px);box-shadow:9px 11px 0 var(--tinta)}
+.passo-legenda{display:flex;flex-direction:column;gap:2px}
+.passo-legenda .rotulo{font-size:11px;line-height:1.2;color:var(--tinta)}
+.passo-titulo{font-size:19px;line-height:1.2;margin:0}
+.ep-passo:nth-child(even) .cena-legenda{transform:rotate(1.2deg)}
+@media (prefers-reduced-motion:reduce){.ep-passo .reserva{transition:none}}
+.ep-passo:nth-child(1) .reserva{background:var(--rosa)}
+.ep-passo:nth-child(2) .reserva{background:var(--salvia)}
+.ep-passo:nth-child(3) .reserva{background:var(--azul)}
+.ep-passo p{color:var(--apoio)}
+.metodo-acao{margin-top:var(--e7)}
+
+/* ========== 05 O QUE VOCÊ RECEBE (imagem por abas) ========== */
+.recebe{background:var(--salvia)}
+.ia{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--e8);align-items:start;margin-top:var(--e6)}
+.ia-lista{border-bottom:1px solid var(--fio)}
+.ia-aba{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3em 1fr;gap:var(--e1) var(--e4);width:100%;min-height:44px;padding:var(--e3) 0;border-top:1px solid var(--fio);cursor:pointer}
+.ia-aba > span{transition:transform .45s var(--curva)}
+.ia-aba .n{grid-row:span 2;font-size:var(--t-rotulo);letter-spacing:.12em;color:var(--apoio);padding-top:var(--e2)}
+.ia-aba .nome{font-family:var(--fonte-titulo);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.02em;color:var(--apoio);transition:color .3s ease,transform .45s var(--curva)}
+.ia-aba .ganho{color:var(--apoio)}
+.ia-aba.ativa > span{transform:translateX(var(--e3))}
+.ia-aba.ativa .nome{color:var(--tinta)}
+@media (prefers-reduced-motion:reduce){.ia-aba > span{transition:none}}
+.ia-aba:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.ia-mini,.ia-pontos{display:none}
+.ia-palco{position:relative;aspect-ratio:1/1}
+.ia-palco .reserva{position:absolute;inset:0;background:var(--fundo);opacity:0;transition:opacity .45s ease}
+.ia-palco .reserva.ativa{opacity:1}
+.formato{display:flex;flex-wrap:wrap;gap:var(--e2) var(--e5);margin-top:var(--e5)}
+
+/* ========== 06 PARA QUEM É ========== */
+.pq-topo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--e3) var(--e7)}
+.pq-topo .abertura{max-width:22em}
+.pq{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--e7);align-items:start;margin-top:var(--e7)}
+.pq-sim,.pq-nao{border:2.5px solid var(--tinta);border-radius:36px 14px 32px 16px / 16px 32px 14px 36px;padding:var(--e6) var(--e6) var(--e6)}
+.pq-sim{background:var(--salvia);box-shadow:8px 9px 0 var(--tinta)}
+.pq-nao{background:var(--vermelho);border-style:dashed;margin-top:var(--e7)}
+.pq h3{font-size:var(--t-sub);line-height:1.15;margin-bottom:var(--e4)}
+.pq-lista{list-style:none;display:grid;gap:var(--e1)}
+.pq-item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px 1fr;gap:var(--e3);align-items:start;width:100%;min-height:44px;padding:var(--e2) var(--e3);margin:0 calc(-1 * var(--e3));border-radius:14px 6px 12px 8px;cursor:pointer;transition:background-color .2s var(--curva)}
+.pq-item:hover{background:rgba(255,255,255,.45)}
+.pq-item:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.pq-item[aria-checked="true"] > span:last-child{text-decoration:line-through;text-decoration-color:rgba(26,23,20,.0)}
+.pq-caixa{display:grid;place-items:center;width:28px;height:28px;margin-top:1px;background:var(--fundo);border:2.5px solid var(--tinta);border-radius:9px 4px 8px 5px}
+.pq-caixa svg{width:20px;height:20px;fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.pq-item[aria-checked="true"] .pq-caixa{background:var(--destaque)}
+.pq-item-nao{display:grid;grid-template-columns:32px 1fr;gap:var(--e3);padding:var(--e2) 0}
+.pq-x{width:24px;height:24px;margin-top:2px}
+.pq-placar{display:flex;align-items:center;gap:var(--e4);margin-top:var(--e5);padding-top:var(--e5);border-top:2px dashed rgba(26,23,20,.35)}
+.pq-num{display:flex;align-items:baseline;gap:var(--e2);font-family:var(--fonte-titulo);font-weight:700;line-height:1;white-space:nowrap}
+.pq-num b{display:inline-block;font-size:56px;min-width:.62em;text-align:center}
+.pq-num span{font-size:var(--t-sub)}
+.pq-msg{font-weight:700;line-height:1.3}
+.pq-botao{margin-top:var(--e5)}
+.pq-sim.completo .pq-botao{animation:pq-chama 1.6s var(--curva) 1}
+@keyframes pq-chama{0%,100%{transform:none}30%{transform:translateY(-4px)}55%{transform:none}75%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.pq-sim.completo .pq-botao{animation:none}.pq-item{transition:none}}
+
+/* ========== TRANSITIONS.DEV · Checkbox check (25) ========== */
+:root {
+  --check-box: 150ms;
+  --check-draw: 350ms;
+  --check-delay: 0ms;
+  --check-uncheck: 150ms;
+  --check-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-check {
+  transition:
+    background var(--check-box) var(--check-ease),
+    box-shadow var(--check-box) var(--check-ease);
+}
+.t-check svg path {
+  stroke-dasharray: var(--check-len, 15);
+  stroke-dashoffset: var(--check-len, 15);
+  transition: stroke-dashoffset var(--check-uncheck) var(--check-ease);
+}
+[aria-checked="true"] .t-check svg path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--check-draw) var(--check-ease) var(--check-delay);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-check, .t-check svg path { transition: none !important; }
+}
+
+/* ========== 07 POR QUE FUNCIONA ========== */
+.fatos-sec{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--e8);align-items:start}
+.fatos-sec .reserva{aspect-ratio:4/5;background:var(--salvia)}
+.fatos{display:grid;gap:var(--e5);margin-top:var(--e7)}
+.fatos > div{padding-top:var(--e2)}
+.fatos h3{font-size:var(--t-sub);line-height:1.15;margin-bottom:var(--e3)}
+.fatos p{color:var(--apoio)}
+
+/* ========== 08 QUEM ENSINA ========== */
+.ensina{display:grid;grid-template-columns:1fr 1.2fr;gap:var(--e8);align-items:center}
+.ensina .reserva{aspect-ratio:4/5;background:var(--azul)}
+.ensina .reserva.foto{padding:var(--e6) 0 0;align-items:flex-end}
+.ensina .reserva.foto img{object-fit:contain;object-position:50% 100%}
+.ensina-texto{margin-top:var(--e6);max-width:34em}
+.ensina-texto h3{font-size:var(--t-sub);line-height:1.15}
+.ensina-texto .rotulo{margin-top:var(--e2)}
+.ensina-texto p:not(.rotulo){color:var(--apoio);margin-top:var(--e4)}
+
+/* ========== 10/11 OFERTA E GARANTIA ========== */
+.oferta-sec{background:var(--azul)}
+.oferta{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--e8);align-items:start;margin-top:var(--e7)}
+.inclui{list-style:none;border-bottom:1px solid var(--fio)}
+.inclui li{display:grid;grid-template-columns:36px 1fr;gap:var(--e3);align-items:center;padding:var(--e4) 0;border-top:1px solid var(--fio);font-size:var(--t-abertura)}
+.inclui svg{width:28px;height:28px}
+.inclui small{display:block;font-size:var(--t-corpo)}
+
+.preco{background:var(--fundo);border:2.5px solid var(--tinta);padding:var(--e7);position:relative}
+.preco .valor{font-family:var(--fonte-titulo);font-weight:700;font-size:var(--t-titulo);line-height:1;margin:var(--e3) 0 var(--e2);font-variant-numeric:tabular-nums}
+.preco .botao{margin-top:var(--e6)}
+.preco .seguro{margin-top:var(--e5)}
+.selo{position:absolute;right:var(--e5);top:var(--e5);width:120px;height:120px;width:148px;height:148px;border-radius:50%;background:var(--rosa-forte);border:2.5px solid var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.selo b{font-family:var(--fonte-titulo);font-size:var(--t-sub);display:block}
+.selo span{font-size:var(--t-rotulo);letter-spacing:.12em;text-transform:uppercase}
+.garantia-texto{margin-top:var(--e5)}
+
+/* ========== 12 PERGUNTAS (faq animado) ========== */
+.fq{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--e9)}
+.fq-lista{border-bottom:1px solid var(--fio)}
+.fq-item{border-top:1px solid var(--fio)}
+.fq-item h3{font-size:inherit}
+.fq-b{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--e5);padding:var(--e5) 0;cursor:pointer;font-family:var(--fonte-titulo);font-weight:700;font-size:var(--t-sub);line-height:1.2;letter-spacing:-.02em;min-height:44px}
+.fq-b:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+.fq-b i{position:relative;width:18px;height:18px;flex-shrink:0;transition:transform .45s var(--curva)}
+.fq-b i::before,.fq-b i::after{content:"";position:absolute;left:0;top:50%;width:100%;height:2px;background:currentColor}
+.fq-b i::after{transform:rotate(90deg);transition:opacity .3s}
+.fq-b[aria-expanded="true"] i{transform:rotate(180deg)}
+.fq-b[aria-expanded="true"] i::after{opacity:0}
+.fq-p{display:grid;grid-template-rows:1fr}
+.js .fq-p{grid-template-rows:0fr;transition:grid-template-rows .45s var(--curva)}
+.fq-p>div{overflow:hidden}
+.js .fq-p>div{visibility:hidden;transition:visibility .45s}
+.js .fq-item.aberto .fq-p{grid-template-rows:1fr}
+.js .fq-item.aberto .fq-p>div{visibility:visible}
+.fq-acao{grid-column:2;margin-top:var(--e6)}
+.fq-p p{color:var(--apoio);max-width:52ch;padding-bottom:var(--e5)}
+@media (prefers-reduced-motion:reduce){.js .fq-p,.fq-b i{transition:none}}
+
+/* ========== 13 CHAMADA FINAL ========== */
+.final{background:var(--rosa-forte)}
+.final{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:0}
+.final > .miolo:first-child{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--e8);align-items:center;width:100%}
+.final h2{font-size:var(--t-titulo);line-height:1;max-width:14ch}
+.final .botao-linha{margin-top:var(--e7)}
+.final .reserva{aspect-ratio:4/5;background:var(--rosa)}
+.final .garantias{color:var(--tinta)}
+
+/* ========== 14 RODAPÉ ========== */
+.rodape{margin-top:var(--e8);width:100%;background:var(--fundo);border-top:2px solid var(--tinta);padding:var(--e6) 0}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--e5)}
+.rodape nav{display:flex;flex-wrap:wrap;gap:var(--e5)}
+.rodape nav a{min-height:44px;display:inline-flex;align-items:center}
+
+/* ========== BARRA DE COMPRA FIXA ========== */
+.barra{position:fixed;left:0;right:0;top:0;z-index:var(--z-barra);background:var(--fundo);border-bottom:2px solid var(--tinta);transform:translateY(-110%);transition:transform .35s var(--curva)}
+.barra.ver{transform:none}
+.barra .miolo{display:flex;justify-content:space-between;align-items:center;gap:var(--e5);padding-top:var(--e3);padding-bottom:var(--e3)}
+.barra .marca{font-size:var(--t-abertura)}
+.barra .botao{min-height:48px;padding:var(--e2) var(--e5)}
+.barra-preco{color:var(--apoio)}
+@media (prefers-reduced-motion:reduce){.barra{transition:none}}
+
+/* ========== TRANSITIONS.DEV · Texts reveal (18) — texto da abertura ========== */
+:root {
+  --stagger-dur: 500ms;
+  --stagger-distance: 12px;
+  --stagger-stagger: 40ms;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .t-stagger-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(var(--stagger-distance));
+  filter: blur(var(--stagger-blur));
+  transition:
+    opacity   var(--stagger-dur) var(--stagger-ease),
+    transform var(--stagger-dur) var(--stagger-ease),
+    filter    var(--stagger-dur) var(--stagger-ease);
+  will-change: transform, opacity, filter;
+}
+.js .t-stagger-line--2 { transition-delay: var(--stagger-stagger); }
+.js .t-stagger-line--3 { transition-delay: calc(var(--stagger-stagger) * 2); }
+.js .t-stagger.is-shown .t-stagger-line {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .t-stagger-line { transition: none !important; opacity: 1; transform: none; filter: none; }
+}
+/* com o título grande, o passo entre linhas sobe um pouco para o olho acompanhar */
+.hero .t-stagger { --stagger-stagger: 120ms; --stagger-dur: 800ms; --stagger-distance: 24px; }
+.hero .botao-linha.t-stagger-line { display:flex; }
+/* pegadas: o gato atravessa a abertura até a janela */
+.hero{position:relative}
+.hero-texto,.hero-arte{position:relative;z-index:1}
+.patas{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pata{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;opacity:0;color:var(--tinta)}
+.pata svg{width:100%;height:100%;display:block}
+/* GSAP: títulos divididos em linhas sobem de dentro de uma máscara */
+.titulo-linha{padding-bottom:.08em;margin-bottom:-.08em}
+
+/* ========== ANIMAÇÕES: tocam ao aparecer e param em menos de 5 s ========== */
+.js .gato-mov.parado,.js .gato-mov.parado *{animation-play-state:paused!important}
+
+/* ========== RITMO: uma seção por tela (desktop) ========== */
+@media (min-width:1024px) and (min-height:640px){
+  .topo{position:absolute;left:0;right:0;top:0;z-index:2;height:96px;padding:0;display:flex;align-items:center}
+  .topo .miolo{width:100%}
+  .hero{height:100svh;grid-template-rows:minmax(0,1fr);padding-top:calc(96px + var(--e4));padding-bottom:var(--e7);align-items:center}
+  .hero-arte{height:100%;min-height:0;display:flex;justify-content:flex-end;align-items:center}
+  .hero-arte .reserva{height:min(100%,640px);width:auto;max-width:100%;aspect-ratio:4/5}
+  main > section:not(.hero),footer.final{min-height:100svh;padding:120px 0 96px}
+  footer.final{padding-bottom:0}
+  main > section.virada{padding:120px 0 96px}
+  .final > .miolo:first-child .reserva{height:min(620px,calc(100svh - 330px));width:auto;max-width:100%;margin-left:auto}
+}
+
+/* ========== CELULAR ========== */
+@media (max-width:900px){
+  .hero,.ia,.ensina,.oferta,.fq,.final .miolo,.virada .miolo,.fatos-sec{grid-template-columns:1fr}
+  .ep-lista{grid-template-columns:1fr;gap:var(--e7)}
+  .hero{gap:var(--e7)}
+  .cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e6) var(--e5)}
+  .cena .reserva{height:auto;aspect-ratio:1/1}
+  /* quem ensina: o título vem antes da foto */
+  .ensina{gap:var(--e6)}
+  .ensina > div:last-child{display:contents}
+  .ensina .titulo{order:-1}
+  .ensina-texto{margin-top:0}
+  /* formato do curso: um item por linha, com um traço de tinta na frente */
+  .formato{flex-direction:column;flex-wrap:nowrap;gap:var(--e2)}
+  .formato .rotulo{display:flex;align-items:center;gap:var(--e3)}
+  .formato .rotulo::before{content:"";width:14px;height:2px;background:var(--tinta);flex:none}
+  /* módulos no celular: cartões que deslizam para o lado, cada um com a sua ilustração */
+  .ia-palco{display:none}
+  .ia-lista{display:flex;gap:var(--e4);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--margem);border-bottom:0;margin:0 calc(-1 * var(--margem));padding:var(--e2) var(--margem) var(--e5);scrollbar-width:none}
+  .ia-lista::-webkit-scrollbar{display:none}
+  .ia-aba{flex:0 0 min(78%,340px);scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--e1);padding:var(--e4);border:3px solid var(--tinta);border-radius:6px 12px 5px 10px / 10px 5px 12px 6px;box-shadow:5px 6px 0 var(--tinta);background:var(--fundo)}
+  .ia-aba > span,.ia-aba.ativa > span{transform:none}
+  .ia-aba .n{padding-top:0}
+  .ia-aba .nome,.ia-aba .ganho{color:var(--tinta)}
+  .ia-mini{display:block;aspect-ratio:1/1;margin-bottom:var(--e3);border-radius:4px 9px 4px 8px;background:var(--rosa)}
+  .ia-aba:nth-child(3n+2) .ia-mini{background:var(--azul)}
+  .ia-aba:nth-child(3n) .ia-mini{background:var(--salvia)}
+  .ia-mini img{display:block;width:100%;height:100%;object-fit:contain;padding:var(--e3)}
+  .ia-pontos{display:flex;justify-content:center;gap:var(--e2);margin-top:var(--e2)}
+  .ia-pontos i{width:8px;height:8px;border-radius:50%;border:2px solid var(--tinta);transition:background-color .25s ease,transform .25s var(--curva)}
+  .ia-pontos i.ativo{background:var(--tinta);transform:scale(1.15)}
+  .pq{grid-template-columns:1fr}
+  .pq-nao{margin-top:0}
+  .pq-sim{box-shadow:5px 6px 0 var(--tinta)}
+  .fq-acao{grid-column:auto}
+  .quem > div{padding:var(--e6)}
+  .selo{position:static;width:104px;height:104px;margin-bottom:var(--e4)}
+  .final > .miolo:first-child{grid-template-columns:1fr}
+  .final .reserva{max-width:420px}
+  .preco{margin-top:var(--e8);padding:var(--e6)}
+  .barra{top:auto;bottom:0;border-bottom:0;border-top:2px solid var(--tinta);transform:translateY(110%)}
+  .barra .marca{display:none}
+  .barra .miolo{padding-top:var(--e3);padding-bottom:var(--e3)}
+  .rodape{padding-bottom:120px}
+}
+@media (max-width:480px){
+  .hero h1{font-size:clamp(36px,11.5vw,56px)}
+  .cenas{grid-template-columns:1fr}
+  .botao{width:100%;justify-content:center}
+  .barra .botao{width:auto}
+}
